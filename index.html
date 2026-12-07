@@ -239,15 +239,15 @@ nav.tabbar button.active svg{stroke:var(--gold);}
 </div>
 
 <div class="goal-row">
-<div class="goal-chip accent"><div class="label">Goal Time</div><div class="value">2:55:00</div></div>
-<div class="goal-chip accent"><div class="label">Goal Pace</div><div class="value">6:41/mi</div></div>
+<div class="goal-chip accent"><div class="label">Goal Time</div><div class="value">2:59:00</div></div>
+<div class="goal-chip accent"><div class="label">Goal Pace</div><div class="value">6:50/mi</div></div>
 <div class="goal-chip"><div class="label">This Week</div><div class="value" id="weekMiles">0 mi</div></div>
 </div>
 
 <div class="status-card" id="statusCard" style="display:none;"></div>
 
 <div class="paceband-wrap">
-<div class="paceband-title"><span>Goal Pace Band</span><span class="tag">6:41 / mi</span></div>
+<div class="paceband-title"><span>Goal Pace Band</span><span class="tag">6:50 / mi</span></div>
 <div class="paceband" id="pacebandRow"></div>
 </div>
 
@@ -278,7 +278,7 @@ nav.tabbar button.active svg{stroke:var(--gold);}
 <div id="planChart"></div>
 </div>
 <div id="planList"></div>
-<div class="goal-note">Goal pace stays 6:41/mi (2:55:00) for now. Quality-session targets below are set from your current fitness (VDOT 50, locked Sept 2026) rather than back-calculated from goal pace — they'll tighten toward 6:41 as fitness comes up through the block.</div>
+<div class="goal-note">Goal: sub-3:00 at Mountains 2 Beach (Apr 18, 2027), 2:59:00 = 6:50/mi. Weeks 1–16 are the finished CIM block. Weeks 17–35 are the M2B block. Quality paces are provisional until the Dec 28 reset and the tune-up (Feb 28–Mar 7) — they follow current fitness and tighten toward 6:50 as it comes up. If the tune-up shows 2:54:43 (6:40/mi) is realistic, we raise the target then.</div>
 </section>
 
 <section class="view" id="view-season">
@@ -320,7 +320,10 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ---------------- Config ---------------- */
 const RACE_DATE = new Date('2027-04-18T06:10:00');
-const GOAL_SECONDS = 2*3600 + 55*60 + 0;
+// Current goal: Mountains 2 Beach, sub-3:00 (2:59:00 = 6:50/mi). CIM's own
+// goal is kept separately so the past race still shows its original target.
+const GOAL_SECONDS = 2*3600 + 59*60 + 0;
+const CIM_GOAL_SECONDS = 2*3600 + 55*60 + 0;
 const GOAL_PACE_SEC_PER_MI = GOAL_SECONDS / 26.2;
 // A run classified 'easy' by lib/strava.js but run faster than this is
 // suspiciously close to (or under) goal pace for a day meant to be easy —
@@ -427,6 +430,58 @@ const PLAN = [
 {day:'Tue', type:'easy', desc:'3mi easy'},
 {day:'Fri', type:'speed', desc:'4x400m @ 5:45/mi'}]},
 {n:16, start:'2026-11-30', phase:'Race', miles:32, long:0, work:'Shakeouts of 2-3mi Tue/Thu/Fri. Race day Sunday Dec 6 — go get your 2:55.'},
+
+// ---- Mountains 2 Beach block (Dec 7, 2026 - Apr 18, 2027) ----
+// Goal MP = 6:50/mi. Paces are provisional until the Dec 28 reset and the
+// Feb 28-Mar 7 tune-up. Hamstring strength 2x/week all block (left hamstring
+// cramped at CIM mile 24.5). M2B drops steadily early, so the M2B-specific
+// weeks include downhill-controlled goal-pace work.
+{n:17, start:'2026-12-07', phase:'Recovery', miles:18, long:0, work:'Rest or very easy only, no workouts. Start hamstring strength (Nordics, RDLs, single-leg) 2x/week. Sleep and eat well.'},
+{n:18, start:'2026-12-14', phase:'Recovery', miles:28, long:10, work:'Easy only, strides late in the week. Long run Sat Dec 19, fully easy.'},
+{n:19, start:'2026-12-21', phase:'Rebuild', miles:40, long:14, longDesc:'14mi easy (Sat Dec 26)', sessions:[
+{day:'Tue', type:'speed', desc:'Fartlek 6x2min hard (~10K effort) / 2min easy within an easy run'},
+{day:'Fri', type:'easy', desc:'5mi easy + 6x20s strides'}]},
+{n:20, start:'2026-12-28', phase:'Rebuild', miles:46, long:16, longDesc:'16mi, last 4mi @ 6:50/mi (MP). Sat Jan 2', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:55/mi (provisional, reset paces this week)'},
+{day:'Fri', type:'speed', desc:'5x1000m @ 6:10/mi, 400m jog'}]},
+{n:21, start:'2027-01-04', phase:'Build', miles:52, long:20, longDesc:'20mi, last 8mi @ 6:50/mi (MP). Sat Jan 9. Drop to 18 if legs or hamstrings feel flat; do not push through.', sessions:[
+{day:'Tue', type:'tempo', desc:'6mi continuous @ 6:55/mi'},
+{day:'Fri', type:'speed', desc:'6x1000m @ 6:05/mi, 400m jog'}]},
+{n:22, start:'2027-01-11', phase:'Pre-trip', miles:44, long:12, longDesc:'12mi, last 4mi @ 6:50/mi (MP). Thu Jan 14, tentative until flights are booked', sessions:[
+{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:50/mi'}]},
+{n:23, start:'2027-01-18', phase:'Travel', miles:28, long:0, work:'Cape Town, easy runs only, one steady 6-8mi. Hamstring strength or bodyweight work where possible. Hydrate and sleep over pace.'},
+{n:24, start:'2027-01-25', phase:'Return', miles:36, long:14, longDesc:'14mi easy (Sat Jan 30)', work:'Safari or flights through Jan 28: run if the lodge allows. Easy runs while adjusting to jet lag. Long run Sat Jan 30 easy.'},
+{n:25, start:'2027-02-01', phase:'Build', miles:50, long:20, longDesc:'20mi, last 10mi @ 6:50/mi (MP). Sat Feb 6. If jet lag is still heavy, cut to 16-18 rather than skip.', sessions:[
+{day:'Tue', type:'tempo', desc:'6mi continuous @ 6:50/mi'},
+{day:'Fri', type:'speed', desc:'6x1000m @ 6:05/mi, 400m jog'}]},
+{n:26, start:'2027-02-08', phase:'Build', miles:56, long:18, longDesc:'18mi, last 8mi @ 6:50/mi (MP)', sessions:[
+{day:'Tue', type:'tempo', desc:'7mi continuous @ 6:50/mi'},
+{day:'Fri', type:'speed', desc:'5x1200m @ 6:05/mi, 400m jog'}]},
+{n:27, start:'2027-02-15', phase:'Peak', miles:60, long:20, longDesc:'20mi, last 10mi @ 6:50/mi (MP)', sessions:[
+{day:'Tue', type:'tempo', desc:'8mi continuous @ 6:45/mi'},
+{day:'Fri', type:'speed', desc:'6x1000m @ 6:00/mi, 400m jog'}]},
+{n:28, start:'2027-02-22', phase:'Tune-up', miles:46, long:13, longDesc:'Tune-up Sun Feb 28: half marathon at goal-pace effort, with the full M2B fueling plan (every aid station). Or solo goal-pace long run the following weekend (Mar 7) instead.', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
+{day:'Fri', type:'easy', desc:'4mi easy + 4x20s strides (opener)'}]},
+{n:29, start:'2027-03-01', phase:'Build', miles:52, long:16, longDesc:'16mi easy to steady. If the tune-up was not raced Feb 28, do it here: Sun Mar 7, 16-18mi with 10mi @ 6:50/mi. Way Too Cool (Mar 6) is undecided; if you run it, skip the tune-up and keep this week easy.', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
+{day:'Fri', type:'easy', desc:'6mi easy + 6x20s strides'}]},
+{n:30, start:'2027-03-08', phase:'Peak', miles:58, long:20, longDesc:'20mi, last 12mi @ 6:50/mi (MP) on rolling or net-downhill terrain, controlled', sessions:[
+{day:'Tue', type:'tempo', desc:'8mi continuous @ 6:45/mi'},
+{day:'Fri', type:'speed', desc:'6x1000m @ 6:00/mi, 400m jog'}]},
+{n:31, start:'2027-03-15', phase:'Peak', miles:62, long:20, longDesc:'20mi, last 14mi @ 6:50/mi (MP), include a few miles of gentle downhill. Last big long run.', sessions:[
+{day:'Tue', type:'tempo', desc:'7mi continuous @ 6:45/mi'},
+{day:'Fri', type:'speed', desc:'5x1200m @ 6:00/mi, 400m jog'}]},
+{n:32, start:'2027-03-22', phase:'Cutback', miles:46, long:14, longDesc:'14mi, last 4mi @ 6:50/mi (MP)', sessions:[
+{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:50/mi'},
+{day:'Fri', type:'speed', desc:'5x1000m @ 6:05/mi, 400m jog'}]},
+{n:33, start:'2027-03-29', phase:'Taper', miles:50, long:16, longDesc:'16mi, last 6mi @ 6:50/mi (MP). Sat Apr 3', sessions:[
+{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:45/mi'},
+{day:'Fri', type:'speed', desc:'5x1000m @ 6:05/mi, 400m jog'}]},
+{n:34, start:'2027-04-05', phase:'Taper', miles:38, long:12, longDesc:'12mi, last 4mi @ 6:50/mi (MP)', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
+{day:'Fri', type:'speed', desc:'4x800m @ 5:55/mi, 400m jog'}]},
+{n:35, start:'2027-04-12', phase:'Race', miles:30, long:0, work:'Tue: 2x1mi @ 6:50/mi in a 5mi run. Thu/Fri/Sat: 2-3mi shakeouts with strides. Race day Sunday Apr 18, 6:10am start. Sub-3:00, take every aid station.'},
 ];
 
 function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r; }
@@ -568,8 +623,8 @@ return `${m}:${s.toString().padStart(2,'0')}`;
 // deliberately just placeholders until each gets built out closer to its
 // own race day.
 const RACES = [
-{ name:'California International Marathon', date:'2026-12-06', location:'Sacramento, CA', distanceLabel:'Marathon · 26.2mi', goalTime: GOAL_SECONDS },
-{ name:'Mountains 2 Beach Marathon', date:'2027-04-18', location:'Ojai to Ventura, CA', distanceLabel:'Marathon · 26.2mi', goalTime: 10800 },
+{ name:'California International Marathon', date:'2026-12-06', location:'Sacramento, CA', distanceLabel:'Marathon · 26.2mi', goalTime: CIM_GOAL_SECONDS },
+{ name:'Mountains 2 Beach Marathon', date:'2027-04-18', location:'Ojai to Ventura, CA', distanceLabel:'Marathon · 26.2mi', goalTime: GOAL_SECONDS },
 { name:'Way Too Cool 50K', date:'2027-03-06', location:'Cool, CA', distanceLabel:'Trail Ultra · 50k (~31.1mi)', goalTime: null },
 { name:'San Diego Marathon', date:'2027-06-06', location:'San Diego, CA', distanceLabel:'Marathon · 26.2mi', goalTime: null },
 ];
@@ -716,14 +771,14 @@ document.getElementById('thisWeekCard').innerHTML = `
 }
 
 const RACE_CHECKLIST = [
-{id:'shoes',label:'Shoes ready (Endorphin Pro 4)',when:'Nov 25'},
-{id:'fuel',label:'Fueling plan locked (gels, electrolytes, bottle)',when:'Nov 27'},
-{id:'lodging',label:'Lodging and transport booked',when:'Nov 29'},
-{id:'weather',label:'Check Sacramento forecast',when:'Dec 1'},
-{id:'splits',label:'Pace plan and splits reviewed',when:'Dec 2'},
-{id:'pack',label:'Pack race kit',when:'Dec 3'},
-{id:'bib',label:'Bib pickup at the expo',when:'Dec 4'},
-{id:'layout',label:'Lay out kit, set alarms, early night',when:'Dec 5'}
+{id:'lodging',label:'Lodging, transport and 6:10am start logistics set',when:'Apr 5'},
+{id:'shoes',label:'Race shoes ready and broken in',when:'Apr 8'},
+{id:'fuel',label:'Fueling plan locked: gels, sodium, bottles, every aid station',when:'Apr 9'},
+{id:'weather',label:'Check Ojai and Ventura forecast',when:'Apr 12'},
+{id:'splits',label:'Pace plan reviewed (net-downhill course, hold back early)',when:'Apr 13'},
+{id:'pack',label:'Pack race kit',when:'Apr 14'},
+{id:'bib',label:'Bib pickup',when:'Apr 15'},
+{id:'layout',label:'Lay out kit, set alarms, early night',when:'Apr 16'}
 ];
 function rwLoad(){ try{ return JSON.parse(localStorage.getItem('sub3_rw')||'{}'); }catch(e){ return {}; } }
 function rwToggle(id){ const d=rwLoad(); d[id]=!d[id]; try{ localStorage.setItem('sub3_rw',JSON.stringify(d)); }catch(e){} renderRaceChecklist(); }
@@ -1212,7 +1267,7 @@ const goalDiff = latest.projectedSec - GOAL_SECONDS;
 const chipsHtml = `
 <div class="trend-chips">
 <div class="trend-chip"><div class="label">Latest Projection</div><div class="value">${secToClock(latest.projectedSec)}</div></div>
-<div class="trend-chip"><div class="label">Vs Goal (2:55:00)</div><div class="value ${goalDiff<=0?'good':'bad'}">${goalDiff<=0?'-':'+'}${secToClock(Math.abs(goalDiff))}</div></div>
+<div class="trend-chip"><div class="label">Vs Goal (2:59:00)</div><div class="value ${goalDiff<=0?'good':'bad'}">${goalDiff<=0?'-':'+'}${secToClock(Math.abs(goalDiff))}</div></div>
 </div>`;
 
 let chartHtml = '';
@@ -1236,7 +1291,7 @@ chartHtml = `
 ${dots}
 </svg>
 <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
-<span>Dashed line = 2:55:00 goal</span><span></span>
+<span>Dashed line = 2:59:00 goal</span><span></span>
 </div>`;
 }
 
