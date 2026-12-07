@@ -233,7 +233,7 @@ nav.tabbar button.active svg{stroke:var(--gold);}
 <section class="view active" id="view-dashboard">
 <div class="countdown-card">
 <div class="eyebrow">Race Day Countdown</div>
-<div class="countdown-big"><span id="daysLeft" class="skeleton"></span><span class="unit">days<br>to CIM</span></div>
+<div class="countdown-big"><span id="daysLeft" class="skeleton"></span><span class="unit">days<br>to M2B</span></div>
 <div class="countdown-meta"><b id="weeksLeft" class="skeleton"></b> weeks of training remaining · currently <b id="currentPhase" class="skeleton"></b></div>
 <div class="streak-pill" id="streakPill" style="display:none;"></div>
 </div>
@@ -284,7 +284,7 @@ nav.tabbar button.active svg{stroke:var(--gold);}
 <section class="view" id="view-season">
 <div class="section-title">2026–2027 Race Season</div>
 <div id="seasonList"></div>
-<div class="goal-note">Only CIM has a goal pace and training plan wired up so far — the rest are placeholders until each gets built out closer to race day.</div>
+<div class="goal-note">CIM is done (Dec 6, 2026). Mountains 2 Beach (Apr 18, 2027) is the main BQ attempt: sub-3:00 goal. The rest are placeholders until each gets built out closer to race day.</div>
 </section>
 
 </main>
@@ -319,7 +319,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_UKc-VMlqzMNfZBwUT5XKYg_jX78MHwK';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ---------------- Config ---------------- */
-const RACE_DATE = new Date('2026-12-06T07:00:00');
+const RACE_DATE = new Date('2027-04-18T06:10:00');
 const GOAL_SECONDS = 2*3600 + 55*60 + 0;
 const GOAL_PACE_SEC_PER_MI = GOAL_SECONDS / 26.2;
 // A run classified 'easy' by lib/strava.js but run faster than this is
@@ -569,7 +569,7 @@ return `${m}:${s.toString().padStart(2,'0')}`;
 // own race day.
 const RACES = [
 { name:'California International Marathon', date:'2026-12-06', location:'Sacramento, CA', distanceLabel:'Marathon · 26.2mi', goalTime: GOAL_SECONDS },
-{ name:'Ventura Marathon', date:'2027-02-21', location:'Ventura, CA', distanceLabel:'Marathon · 26.2mi', goalTime: null },
+{ name:'Mountains 2 Beach Marathon', date:'2027-04-18', location:'Ojai to Ventura, CA', distanceLabel:'Marathon · 26.2mi', goalTime: 10800 },
 { name:'Way Too Cool 50K', date:'2027-03-06', location:'Cool, CA', distanceLabel:'Trail Ultra · 50k (~31.1mi)', goalTime: null },
 { name:'San Diego Marathon', date:'2027-06-06', location:'San Diego, CA', distanceLabel:'Marathon · 26.2mi', goalTime: null },
 ];
