@@ -278,7 +278,7 @@ nav.tabbar button.active svg{stroke:var(--gold);}
 <div id="planChart"></div>
 </div>
 <div id="planList"></div>
-<div class="goal-note">Goal: sub-3:00 at Mountains 2 Beach (Apr 18, 2027), 2:59:00 = 6:50/mi. Weeks 1–16 are the finished CIM block. Weeks 17–35 are the M2B block. Quality paces are provisional until the Dec 28 reset and the tune-up (Feb 28–Mar 7) — they follow current fitness and tighten toward 6:50 as it comes up. If the tune-up shows 2:54:43 (6:40/mi) is realistic, we raise the target then.</div>
+<div class="goal-note">Goal: sub-3:00 at Mountains 2 Beach (Apr 18, 2027), 2:59:00 = 6:50/mi. Weeks 1–16 are the finished CIM block. Weeks 17–35 are the M2B block. One hard session on Tuesdays plus the long run; everything else easy. Way Too Cool 50K (Mar 6) is an easy long day, not a race. Sub-3 tests: Feb 20 (last 8mi @ 6:50) and Mar 27 (last 10mi @ 6:50), which decides the race goal.</div>
 </section>
 
 <section class="view" id="view-season">
@@ -432,56 +432,47 @@ const PLAN = [
 {n:16, start:'2026-11-30', phase:'Race', miles:32, long:0, work:'Shakeouts of 2-3mi Tue/Thu/Fri. Race day Sunday Dec 6 — go get your 2:55.'},
 
 // ---- Mountains 2 Beach block (Dec 7, 2026 - Apr 18, 2027) ----
-// Goal MP = 6:50/mi. Paces are provisional until the Dec 28 reset and the
-// Feb 28-Mar 7 tune-up. Hamstring strength 2x/week all block (left hamstring
-// cramped at CIM mile 24.5). M2B drops steadily early, so the M2B-specific
-// weeks include downhill-controlled goal-pace work.
+// Plan revised Dec 21, 2026. Goal MP = 6:50/mi; tempo work runs by threshold
+// effort. One quality day a week (Tue) plus the long run. Way Too Cool 50K is
+// run easy on Mar 6, followed by 10+ days with no hard running. Hamstring
+// strength 2x/week all block (left hamstring cramped at CIM mile 24.5).
 {n:17, start:'2026-12-07', phase:'Recovery', miles:18, long:0, work:'Rest or very easy only, no workouts. Start hamstring strength (Nordics, RDLs, single-leg) 2x/week. Sleep and eat well.'},
 {n:18, start:'2026-12-14', phase:'Recovery', miles:28, long:10, work:'Easy only, strides late in the week. Long run Sat Dec 19, fully easy.'},
-{n:19, start:'2026-12-21', phase:'Rebuild', miles:40, long:14, longDesc:'14mi easy (Sat Dec 26)', sessions:[
-{day:'Tue', type:'speed', desc:'Fartlek 6x2min hard (~10K effort) / 2min easy within an easy run'},
+{n:19, start:'2026-12-21', phase:'Rebuild', miles:28, long:10, longDesc:'10mi easy (Sat Dec 26)', sessions:[
+{day:'Tue', type:'easy', desc:'4-5mi easy + 6x20s strides'},
+{day:'Thu', type:'easy', desc:'Easy run + 6x20s strides'}]},
+{n:20, start:'2026-12-28', phase:'Rebuild', miles:36, long:12, longDesc:'12mi easy (Sat Jan 2)', sessions:[
+{day:'Tue', type:'tempo', desc:'3x8min @ threshold effort, 2-3min easy jog. If sore for more than 48 hours, run easy instead'},
+{day:'Fri', type:'easy', desc:'5mi easy + 6x10s hills'}]},
+{n:21, start:'2027-01-04', phase:'Rebuild', miles:42, long:14, longDesc:'14mi, last 4mi @ 6:50/mi (MP). Sat Jan 9', sessions:[
+{day:'Tue', type:'tempo', desc:'2x15min @ threshold effort, 3min easy jog'},
+{day:'Fri', type:'easy', desc:'5mi easy + 8x10s hills'}]},
+{n:22, start:'2027-01-11', phase:'Pre-trip', miles:40, long:12, longDesc:'12mi easy (Thu Jan 14)', sessions:[
+{day:'Tue', type:'speed', desc:'5x1000m @ 10K effort, 2-3min easy jog'},
 {day:'Fri', type:'easy', desc:'5mi easy + 6x20s strides'}]},
-{n:20, start:'2026-12-28', phase:'Rebuild', miles:46, long:16, longDesc:'16mi, last 4mi @ 6:50/mi (MP). Sat Jan 2', sessions:[
-{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:55/mi (provisional, reset paces this week)'},
-{day:'Fri', type:'speed', desc:'5x1000m @ 6:10/mi, 400m jog'}]},
-{n:21, start:'2027-01-04', phase:'Build', miles:52, long:20, longDesc:'20mi, last 8mi @ 6:50/mi (MP). Sat Jan 9. Drop to 18 if legs or hamstrings feel flat; do not push through.', sessions:[
-{day:'Tue', type:'tempo', desc:'6mi continuous @ 6:55/mi'},
-{day:'Fri', type:'speed', desc:'6x1000m @ 6:05/mi, 400m jog'}]},
-{n:22, start:'2027-01-11', phase:'Pre-trip', miles:44, long:12, longDesc:'12mi, last 4mi @ 6:50/mi (MP). Thu Jan 14, tentative until flights are booked', sessions:[
-{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:50/mi'}]},
-{n:23, start:'2027-01-18', phase:'Travel', miles:28, long:0, work:'Cape Town, easy runs only, one steady 6-8mi. Hamstring strength or bodyweight work where possible. Hydrate and sleep over pace.'},
-{n:24, start:'2027-01-25', phase:'Return', miles:36, long:14, longDesc:'14mi easy (Sat Jan 30)', work:'Safari or flights through Jan 28: run if the lodge allows. Easy runs while adjusting to jet lag. Long run Sat Jan 30 easy.'},
-{n:25, start:'2027-02-01', phase:'Build', miles:50, long:20, longDesc:'20mi, last 10mi @ 6:50/mi (MP). Sat Feb 6. If jet lag is still heavy, cut to 16-18 rather than skip.', sessions:[
-{day:'Tue', type:'tempo', desc:'6mi continuous @ 6:50/mi'},
-{day:'Fri', type:'speed', desc:'6x1000m @ 6:05/mi, 400m jog'}]},
-{n:26, start:'2027-02-08', phase:'Build', miles:56, long:18, longDesc:'18mi, last 8mi @ 6:50/mi (MP)', sessions:[
-{day:'Tue', type:'tempo', desc:'7mi continuous @ 6:50/mi'},
-{day:'Fri', type:'speed', desc:'5x1200m @ 6:05/mi, 400m jog'}]},
-{n:27, start:'2027-02-15', phase:'Peak', miles:60, long:20, longDesc:'20mi, last 10mi @ 6:50/mi (MP)', sessions:[
-{day:'Tue', type:'tempo', desc:'8mi continuous @ 6:45/mi'},
-{day:'Fri', type:'speed', desc:'6x1000m @ 6:00/mi, 400m jog'}]},
-{n:28, start:'2027-02-22', phase:'Tune-up', miles:46, long:13, longDesc:'Tune-up Sun Feb 28: half marathon at goal-pace effort, with the full M2B fueling plan (every aid station). Or solo goal-pace long run the following weekend (Mar 7) instead.', sessions:[
-{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
-{day:'Fri', type:'easy', desc:'4mi easy + 4x20s strides (opener)'}]},
-{n:29, start:'2027-03-01', phase:'Build', miles:52, long:16, longDesc:'16mi easy to steady. If the tune-up was not raced Feb 28, do it here: Sun Mar 7, 16-18mi with 10mi @ 6:50/mi. Way Too Cool (Mar 6) is undecided; if you run it, skip the tune-up and keep this week easy.', sessions:[
-{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
-{day:'Fri', type:'easy', desc:'6mi easy + 6x20s strides'}]},
-{n:30, start:'2027-03-08', phase:'Peak', miles:58, long:20, longDesc:'20mi, last 12mi @ 6:50/mi (MP) on rolling or net-downhill terrain, controlled', sessions:[
-{day:'Tue', type:'tempo', desc:'8mi continuous @ 6:45/mi'},
-{day:'Fri', type:'speed', desc:'6x1000m @ 6:00/mi, 400m jog'}]},
-{n:31, start:'2027-03-15', phase:'Peak', miles:62, long:20, longDesc:'20mi, last 14mi @ 6:50/mi (MP), include a few miles of gentle downhill. Last big long run.', sessions:[
-{day:'Tue', type:'tempo', desc:'7mi continuous @ 6:45/mi'},
-{day:'Fri', type:'speed', desc:'5x1200m @ 6:00/mi, 400m jog'}]},
-{n:32, start:'2027-03-22', phase:'Cutback', miles:46, long:14, longDesc:'14mi, last 4mi @ 6:50/mi (MP)', sessions:[
-{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:50/mi'},
-{day:'Fri', type:'speed', desc:'5x1000m @ 6:05/mi, 400m jog'}]},
-{n:33, start:'2027-03-29', phase:'Taper', miles:50, long:16, longDesc:'16mi, last 6mi @ 6:50/mi (MP). Sat Apr 3', sessions:[
-{day:'Tue', type:'tempo', desc:'5mi continuous @ 6:45/mi'},
-{day:'Fri', type:'speed', desc:'5x1000m @ 6:05/mi, 400m jog'}]},
-{n:34, start:'2027-04-05', phase:'Taper', miles:38, long:12, longDesc:'12mi, last 4mi @ 6:50/mi (MP)', sessions:[
-{day:'Tue', type:'tempo', desc:'4mi continuous @ 6:50/mi'},
-{day:'Fri', type:'speed', desc:'4x800m @ 5:55/mi, 400m jog'}]},
-{n:35, start:'2027-04-12', phase:'Race', miles:30, long:0, work:'Tue: 2x1mi @ 6:50/mi in a 5mi run. Thu/Fri/Sat: 2-3mi shakeouts with strides. Race day Sunday Apr 18, 6:10am start. Sub-3:00, take every aid station.'},
+{n:23, start:'2027-01-18', phase:'Travel', miles:22, long:0, work:'Africa, 20-25mi of easy running only. On safari, run only if the lodge allows, otherwise bodyweight strength.'},
+{n:24, start:'2027-01-25', phase:'Return', miles:28, long:12, longDesc:'12mi easy (Sat Jan 30)', work:'Travel home, 25-30mi, all easy while adjusting to jet lag.'},
+{n:25, start:'2027-02-01', phase:'Build', miles:45, long:16, longDesc:'16mi easy (Sat Feb 6)', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ threshold effort'},
+{day:'Fri', type:'easy', desc:'5mi easy + 6x20s strides'}]},
+{n:26, start:'2027-02-08', phase:'Build', miles:52, long:18, longDesc:'18mi easy on hilly trail, hike the steep climbs (Sat Feb 13)', sessions:[
+{day:'Tue', type:'tempo', desc:'5mi continuous @ threshold effort'}]},
+{n:27, start:'2027-02-15', phase:'Peak', miles:57, long:20, longDesc:'20mi, last 8mi @ 6:50/mi (MP). Sat Feb 20. Sub-3 test 1: should feel controlled', sessions:[
+{day:'Tue', type:'tempo', desc:'6mi continuous @ threshold effort'}]},
+{n:28, start:'2027-02-22', phase:'Cutback', miles:42, long:12, longDesc:'12mi easy on trail (Sat Feb 27)', sessions:[
+{day:'Tue', type:'easy', desc:'Easy run + 6x20s strides'}]},
+{n:29, start:'2027-03-01', phase:'50K week', miles:50, long:31, longDesc:'Way Too Cool 50K, easy (Sat Mar 6). A long day out, not a race: hike the climbs, go gently on the descents', sessions:[
+{day:'Tue', type:'easy', desc:'Easy run'}]},
+{n:30, start:'2027-03-08', phase:'Recovery', miles:28, long:8, longDesc:'8-10mi easy, only if legs allow (Sat Mar 13)', work:'25-30mi, recovery only. Off or easy Tuesday. No hard running for at least 10 days after the 50K.'},
+{n:31, start:'2027-03-15', phase:'Build', miles:48, long:16, longDesc:'16mi easy (Sat Mar 20)', sessions:[
+{day:'Tue', type:'tempo', desc:'3mi continuous @ threshold effort, only if stairs and downhills feel normal. If not, run easy'}]},
+{n:32, start:'2027-03-22', phase:'Peak', miles:60, long:20, longDesc:'20mi, last 10mi @ 6:50/mi (MP). Sat Mar 27. Sub-3 test 2: this decides the race goal', sessions:[
+{day:'Tue', type:'tempo', desc:'5mi continuous @ threshold effort'}]},
+{n:33, start:'2027-03-29', phase:'Taper', miles:48, long:14, longDesc:'14mi with 8mi @ 6:50/mi (MP). Sat Apr 3', sessions:[
+{day:'Tue', type:'tempo', desc:'4mi continuous @ threshold effort'}]},
+{n:34, start:'2027-04-05', phase:'Taper', miles:35, long:10, longDesc:'10mi easy (Sat Apr 10)', sessions:[
+{day:'Tue', type:'tempo', desc:'3mi @ 6:50/mi (MP)'}]},
+{n:35, start:'2027-04-12', phase:'Race', miles:46, long:0, work:'About 20mi before the race. Tue: 2mi @ 6:50/mi (MP), everything else short and easy. Race day Sunday Apr 18, 6:10am start. Take every aid station.'},
 ];
 
 function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r; }
